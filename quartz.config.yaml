@@ -8,7 +8,7 @@ configuration:
   analytics:
     provider: plausible
   locale: zh-CN
-  baseUrl: suiyaaaaa.github.io/suiya_blog
+  baseUrl: www.suiya111.cn
   ignorePatterns:
     - private
     - templates
