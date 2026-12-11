@@ -2,22 +2,19 @@
 
 // put your custom CSS here!
 
-// 1. 节点文字变大一点
+// ===== 关系图谱：节点文字 =====
 .graph-outer svg text {
-  font-size: 13px !important;
+  font-size: 11px !important;
+  font-weight: 500;
   fill: var(--dark) !important;
   paint-order: stroke;
   stroke: var(--light);
-  stroke-width: 2px;
+  stroke-width: 3px;
   stroke-linejoin: round;
 }
 
-// 2. 节点之间散开（减少重叠）
-.graph-outer {
-  min-height: 600px;
-}
-
-// 3. 全屏图谱时更宽
-.graph-container {
-  height: 70vh;
+// 暗色模式反转
+[saved-theme="dark"] .graph-outer svg text {
+  fill: var(--light) !important;
+  stroke: var(--dark);
 }
