@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
 configuration:
-  pageTitle: 我的知识库
+  pageTitle: suiya的博客
   pageTitleSuffix: ""
   enableSPA: true
   enablePopovers: true
