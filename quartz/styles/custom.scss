@@ -2,19 +2,27 @@
 
 // put your custom CSS here!
 
-// ===== 关系图谱：节点文字 =====
+// ===== 关系图谱：文字清晰化 =====
+.graph-outer {
+  // 画布放大，让节点自然散开
+  min-height: 720px;
+}
+
 .graph-outer svg text {
-  font-size: 11px !important;
-  font-weight: 500;
-  fill: var(--dark) !important;
+  font-size: 10px !important;
+  font-weight: 600;
+  // 关键：字色用深色，和背景拉开对比
+  fill: var(--darkgray) !important;
+  // 描边用背景色，形成"挖空"效果，压住底下的连线
   paint-order: stroke;
   stroke: var(--light);
-  stroke-width: 3px;
+  stroke-width: 4px;
   stroke-linejoin: round;
+  stroke-linecap: round;
 }
 
 // 暗色模式反转
 [saved-theme="dark"] .graph-outer svg text {
-  fill: var(--light) !important;
+  fill: var(--lightgray) !important;
   stroke: var(--dark);
 }
