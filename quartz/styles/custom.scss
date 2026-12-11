@@ -1,3 +1,23 @@
 @use "./variables.scss" as *;
 
 // put your custom CSS here!
+
+// 1. 节点文字变大一点
+.graph-outer svg text {
+  font-size: 13px !important;
+  fill: var(--dark) !important;
+  paint-order: stroke;
+  stroke: var(--light);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+// 2. 节点之间散开（减少重叠）
+.graph-outer {
+  min-height: 600px;
+}
+
+// 3. 全屏图谱时更宽
+.graph-container {
+  height: 70vh;
+}
