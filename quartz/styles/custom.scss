@@ -2,27 +2,21 @@
 
 // put your custom CSS here!
 
-// ===== 关系图谱：文字清晰化 =====
-.graph-outer {
-  // 画布放大，让节点自然散开
-  min-height: 720px;
+// ===== 关系图谱 =====
+// 图组件自带规则是 `.graph > .graph-outer { height: 250px }`（在 component-*.css 里，
+// 而且比自定义样式后加载），所以这里必须用同等或更高的选择器优先级才能覆盖。
+//
+// 原来写的 `min-height: 720px` 会把图撑到 720px 高：右侧栏是一屏高（fit 模式），
+// 「目录」「反向链接」因此被挤出第一屏，看起来就像图谱吞掉了整个侧栏。
+// 300px 比默认略高一点，既保留了“大画布”的感觉，又不会挤掉下面的组件。
+.sidebar .graph > .graph-outer {
+  height: 300px;
 }
 
-.graph-outer svg text {
-  font-size: 10px !important;
-  font-weight: 600;
-  // 关键：字色用深色，和背景拉开对比
-  fill: var(--darkgray) !important;
-  // 描边用背景色，形成"挖空"效果，压住底下的连线
-  paint-order: stroke;
-  stroke: var(--light);
-  stroke-width: 4px;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-}
-
-// 暗色模式反转
-[saved-theme="dark"] .graph-outer svg text {
-  fill: var(--lightgray) !important;
-  stroke: var(--dark);
-}
+// 注意：Quartz v5 的图谱用 PixiJS 画在 <canvas> 上，标签不是 DOM 里的 <svg text>，
+// 所以之前针对 `.graph-outer svg text` 的 font-size / fill / stroke 规则一条都不会生效。
+// 节点、连线、文字的颜色由组件的 graph.scss 通过 .graph-view.color-* 读取：
+//   .graph-view.color-fill   -> 节点（var(--gray)）
+//   .graph-view.color-line   -> 连线（var(--lightgray)）
+//   .graph-view.color-text   -> 标签（var(--dark)）
+// 想改颜色就覆盖这三个类，而不是去动 svg。
