@@ -1,9 +1,3 @@
----
-title: "ctfctf-Crypto-WP"
-tags:
-  - ctf
----
-
 [CTF²](https://ctf2.dasctf.com/dashboard/practice/b9bbb32f-f186-458f-b90b-12440c0f6aea?tab=challenges&solved=false&returnTo=%2Fdashboard%2Fpractice%3Fview%3Dall)
 # 变异凯撒
 
@@ -22,12 +16,12 @@ for j in range(1, 25):
     print("".join(test_i))
 ```
 输出中有：
-```text
+```
 flag{Caesar_variation}
 ```
 
 在可打印字符中，从32开始，一共有95个可打印字符，在这个范围内回绕
-## rsa9
+# rsa9
 
 RSA加密，e很小，直接开三次方即可：
 ```python
@@ -42,7 +36,7 @@ m,exact=gmpy2.iroot(c,e)
 print(long_to_bytes(m))
 ```
 输出：
-```text
+```
 b'flag is md5("SmallM")'
 ```
 顺便学习一下python中内置的`hashlib`库
@@ -64,11 +58,11 @@ print(hash_value)
 其中`update()`方法必须接收bytes类型(可以使用`.encode('utf-8')`进行编码)
 
 输出:
-```text
+```
 81a8dc8a46c83f0681a62e515dcb5f0c
 ```
 
-## newbie_rsa
+# newbie_rsa
 
 源码:
 ```python
@@ -113,11 +107,11 @@ print(long_to_bytes(m))
 ```
 
 输出:
-```text
+```
 b'flag is :31e7957b168706db1acb124c3589e367'
 ```
 
-## CRYPTO2
+# CRYPTO2
 
 超级雷霆套娃
 
@@ -127,10 +121,10 @@ KMYDCWSSIVHFQVJRJZFFM23II5KVMWSLKVVXAYKSNNNE4TLMJZGFGVCWJNLEKTSXKZCUUTCWNRNFSUKW
 
 base32 和 base64 交替
 
-```text
+```
 DASCTF{e45bd0c29df7dbb41867882d36da2a6b}
 ```
-## dpdqdr
+# dpdqdr
 
 多素数RSA，费马小定理
 
@@ -177,7 +171,7 @@ $$
 
 **不过这里要注意！** 这里的$m_1$可能非常大，在直接使用CRT前需要先取模。不然计算量会非常大
 
-## babyaes
+# babyaes
 
 >了解下aes是什么
 

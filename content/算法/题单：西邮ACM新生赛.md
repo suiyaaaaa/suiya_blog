@@ -1,8 +1,5 @@
----
-title: "题单：西邮ACM新生赛"
-tags:
-  - 算法
----
+
+
 
 题单如下:
 https://vjudge.net/article/6628
@@ -14,7 +11,7 @@ https://vjudge.net/article/16618
 
 https://vjudge.net/article/6628
 
-### 生日相同2.0
+## 生日相同2.0
 
 题目：
 
@@ -60,7 +57,7 @@ names.sort(key=lambda x:(len(x),x))
 
 注意到元组是可以使用索引的,不要忘了
 
-### 输出浮点数
+## 输出浮点数
 
 >学习一下有关f-string的知识
 
@@ -78,7 +75,7 @@ print(f'{x:>.2%}')#百分比
 print(f'{x:>g}')#自动选择f/e
 ```
 输出:`
-```text
+```
 3
       3.14
 3.14      
@@ -89,7 +86,7 @@ print(f'{x:>g}')#自动选择f/e
 3.14159
 ```
 
-### 计算三角形面积
+## 计算三角形面积
 
 学习如何**高效而优雅的输入**
 
@@ -103,7 +100,7 @@ for _ in range(n):
     print(name, age, score)
 ```
 
-### 苹果和虫子2
+## 苹果和虫子2
 
 向上整除
 $$
@@ -122,7 +119,7 @@ ans = max(0, n - need)
 print(ans)
 ```
 
-### 分离整数的各个数位
+## 分离整数的各个数位
 
 实现从数组的最后一位向前递推
 ```python
@@ -145,7 +142,7 @@ print(" ".join(n[::-1]))
 
 或者直接使用`reversed()`
 
-### 求特殊自然数
+## 求特殊自然数
 
 要求计算7和9进制
 
@@ -194,7 +191,7 @@ def ten_to_other(n, base):
     return "".join(res[::-1])     # 逆序拼接
 ```
 
-### Jolly Jumpers
+## Jolly Jumpers
 
 ```python
 import sys
@@ -216,7 +213,7 @@ else:
 
 ```
 
-### 图像旋转
+## 图像旋转
 
 
 ```python
@@ -297,7 +294,7 @@ for i in range(m):
 
 ```
 
-### 变幻的矩阵
+## 变幻的矩阵
 
 超级大杂烩，和上面那个差不多
 
@@ -337,7 +334,7 @@ arr2=[input().split() for _ in range(n)]
 print(judge(arr1,arr2,n))
 ```
 
-### 二维数组右上左下遍历
+## 二维数组右上左下遍历
 
 这里需要分两部分：第一部分是先将前m个斜线列完 第二部分是将剩下m-1列列完
 
@@ -372,7 +369,7 @@ for i in range(1,n):
         y-=1
 ```
 
-### 二维回形针遍历
+## 二维回形针遍历
 
 可以学习一下怎么倒序输出
 
@@ -414,7 +411,7 @@ while top<=low and left<=right:
         left+=1
 ```
 
-### 最匹配的矩阵
+## 最匹配的矩阵
 
 最雷霆的矩阵有感觉吗
 
@@ -454,7 +451,7 @@ for i in range(r):
 
 ```
 
-### 寻宝
+## 寻宝
 
 这里用到了`sys`库的函数读取所有数据 方便分配
 
@@ -617,7 +614,7 @@ step=step-1+1=(step-1)\%cnt+1
 $$
 同时还要防止cnt不为0,但是已经通过了就没有必要了
 
-### Vigenère密码
+## Vigenère密码
 
 定义了一种运算，可以发现是下标之间的加法
 
@@ -642,7 +639,7 @@ for i in range(len(m)):
 print("".join(result))
 ```
 
-### 图像旋转翻转变换
+## 图像旋转翻转变换
 
 同样的是反转图像，这次不一定是方阵，但逻辑一样
 
@@ -706,7 +703,7 @@ for i in range(n):
       print()
 ```
 
-### 输出亲朋字符串
+## 输出亲朋字符串
 
 要求输出当前位字符的ascii值加上下一位字符的ascii值的数字的字符
 
@@ -723,7 +720,7 @@ for i in range(len(s)-1):
       results.append(chr(ord(s[i])+ord(s[i+1])))
 results.append(chr(ord(s[0])+ord(s[len(s)-1])))
 print("".join(results))
-```bash
+```
 
 ## 潜伏者
 
@@ -756,7 +753,7 @@ for i in m:
       result.append(enc[i])
       
 print("".join(result))
-```text
+```
 这里要求实现**单射**,也就是对于两个字典(加密和解密),其中的每一个元素都是一一对应的
 
 恢复明文时已经满足了明文中的所有元素都在`enc`字典中,直接利用键值对的方式解密即可
@@ -776,7 +773,7 @@ if str1==str2:
       print('YES')
 else:
       print('NO')
-```bash
+```
 
 ## 删除单词后缀
 ```python
@@ -790,7 +787,7 @@ elif str1[-3:]=='ing':
       print(str1[:-3])
 else:
       print(str1)
-```bash
+```
 
 # ISBN号码
 
@@ -818,7 +815,7 @@ else:
       else:
             d=sum_1%11
       print(str1[:-1]+str(d))
-```bash
+```
 
 ## 神奇序列求和
 
@@ -837,7 +834,7 @@ def 数列(a1,n):
 s1,s2,n=map(int,input().split())#注意！这里的n是操作次数，操作0次就是a1,因此递推式中的n-1要变为n
 a1=s1+s2
 print(数列(a1,n))
-```bash
+```
 
 ## 数字三角形
 
@@ -907,13 +904,13 @@ for i in range(n):
       lst.append(sm)
 DP(lst,n)
 print(lst[0][0])
-```text
+```
 这里循环的推荐写法如下:
 ```python
 for i in range(n - 2, -1, -1):
     for j in range(len(lst[i])):
         lst[i][j] += max(lst[i+1][j], lst[i+1][j+1])
-```bash
+```
 
 ## 最接近的分数
 
@@ -947,7 +944,7 @@ for q in range(2,n+1):
                   temp_q=q
 
 print(temp_p,temp_q)
-```bash
+```
 
 ## 求区间和
 
@@ -967,7 +964,7 @@ lst=[1,2,3,4]
 pre=[0]*(n+1)
 for i in range(1,n+1):
 	pre[i]=pre[i-1]+lst[i-1]
-```text
+```
 完整如下:
 ```python
 import sys
@@ -984,7 +981,7 @@ for i in range(1,n+1):
 for _ in range(m):
       a,b=map(int,input().split())
       print(pre[b]-pre[a-1])
-```bash
+```
 
 ## 语文成绩
 
@@ -1012,7 +1009,7 @@ for i in range(n):
       idx+=diff[i+1]
       temp_min=min(temp_min,lst[i]+idx)
 print(temp_min)
-```text
+```
 但是这一版会报**MLE**.那么换成用**迭代器**来读取
 
 貌似python无解,我已急哭
@@ -1037,7 +1034,7 @@ for i in range(n):
 
 lst.sort(key=lambda x:x[1],reverse=True)
 print(f'{lst[k-1][0]} {lst[k-1][1]:g}')
-```text
+```
 
 注意这里的浮点数的输出要使用`g`
 
@@ -1048,18 +1045,18 @@ print(f'{lst[k-1][0]} {lst[k-1][1]:g}')
 也就是:
 ```python
 lambda 参数1,参数2,...:表达式
-```text
+```
 等价于:
 ```python
 def 函数(参数1,参数2,...):
 	return 表达式
-```text
+```
 
 几个例子:
 ```python
 f=lambda x:x+1
 print(f(1123))
-```text
+```
 
 最常用的场景就是排序中的参数`key`
 
@@ -1068,12 +1065,12 @@ print(f(1123))
 nums = [1, 2, 3, 4]
 squares = list(map(lambda x: x * x, nums))       # [1, 4, 9, 16]
 evens = list(filter(lambda x: x % 2 == 0, nums)) # [2, 4]
-```text
+```
 以及**多级排序**:
 ```python
-## 先按成绩降序，成绩相同按学号升序
+# 先按成绩降序，成绩相同按学号升序
 lst.sort(key=lambda x: (-x[1], x[0]))
-```bash
+```
 
 ## 成绩排序
 
@@ -1095,7 +1092,7 @@ lst.sort(key=lambda x:(-x[1],x[0]))
 for i in range(n):
       print(f'{lst[i][0]} {lst[i][1]}')
 
-```bash
+```
 
 ## 整数奇偶排序
 
@@ -1119,14 +1116,14 @@ lst=map(str,sorted(odds,reverse=True)+sorted(evens))
 
 print(" ".join(lst))
 
-```text
+```
 
 比较聪明的方法:
 
 可以使用匿名变量,使用**元组**存储是奇数还是偶数,
 ```python
 lst.sort(key=lambda x:(x%2==0,x if x%2==0 else -x))
-```text
+```
 也就是:
 ```python
 import sys
@@ -1139,7 +1136,7 @@ lst.sort(key=lambda x:(x%2==0,x if x%2==0 else -x))
 
 lst=list(map(str,lst))
 print(" ".join(lst))
-```bash
+```
 
 ## 输出前k大的数
 
@@ -1152,7 +1149,7 @@ n=int(input())
 lst=list(map(int,input().split()))
 k=int(input())
 print("\n".join(map(str,sorted(lst,reverse=True)[:k])))
-```bash
+```
 
 ## 领地选择
 
@@ -1202,7 +1199,7 @@ for i in range(1,n-c+2):
                   ans_j=j
 print(ans_i,ans_j)
 
-```text
+```
 
 ```python
 import sys
@@ -1240,7 +1237,7 @@ def main():
     print(ans_i, ans_j)
 
 main()
-```bash
+```
 
 ## 波兰表达式
 
@@ -1270,7 +1267,7 @@ for i in lst[::-1]:
         if i=='/':
             stack.append(left/right)
 print(f'{stack[0]:f}')
-```bash
+```
 
 ## 布尔表达式
 
@@ -1288,7 +1285,7 @@ for i in lst:
     else:
         print('F')
 
-```bash
+```
 
 ## Card Stacking
 
@@ -1329,7 +1326,7 @@ empty=(head==tail)
 #队列大小
 size=tail-head
 
-```text
+```
 
 源码:
 ```python
@@ -1352,7 +1349,7 @@ for i in range(1,k+1):
             head+=1
 for i in sorted(recode):
     print(i)
-```bash
+```
 
 ## Blah数集
 
@@ -1390,7 +1387,7 @@ for a in it:
         if n==1:
             print(a)
             break
-```text
+```
 尝试使用数组来模拟:
 ```python
 import sys
@@ -1432,8 +1429,9 @@ for a in it:
         t2+=1
         t3+=1
         #神了，如果以后遇到这种测试点哥我直接给了
-```text
+```
 依旧
+
 
 
 ## 素数密度
@@ -1451,7 +1449,7 @@ def is_prime(a):
         if a%i==0:
             return False
     return True
-```text
+```
 
 然后加上一个循环统计即可:
 ```python
@@ -1480,7 +1478,7 @@ for i in range(n,m+1):
 
 print(sum)
 
-```text
+```
 
 不对！！！
 
@@ -1527,7 +1525,5 @@ for p in primes_list:
         is_prime[x-l]=0
 
 print(sum(is_prime))
-```text
-
-
 ```
+
