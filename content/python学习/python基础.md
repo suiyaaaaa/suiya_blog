@@ -1023,3 +1023,89 @@ print(a)
 - `truncate()` 截取文件
 ## 异常处理
 
+一些常见的异常:
+- `ZeroDivisionError`:除零异常
+- `NameError`:未定义变量
+- `TypeError`:类型错误
+- `IndexError`:索引越界
+- $\cdots$
+**异常的结构**:
+
+打印一个`Traceback`(回溯),包含:
+- 文件路径,行号
+- 错误类型
+- 错误信息
+### 异常的捕获
+
+防止程序崩溃,需要捕获异常并分析:
+```python
+while(1):
+      try:
+            num=int(input('请输入一个数字'))
+            result=10/num
+            print(f'the result is {result}')
+      except ZeroDivisionError:
+            print('the divisior cannot be zero!')
+      except ValueError:
+            print('the number you enter do not a legal number!')
+      except Exception as e:#出现为未知的错误，进行兜底操作
+            print(f'there is a unknown ERROR:{e}')
+
+      else:
+            print('perfect!')
+      finally:#无论是否发送异常都会执行
+            print('exit')
+
+```
+同时也可以合并写:
+```python
+try:
+    ...
+except (ValueError, ZeroDivisionError) as e:
+    print("出错了:", e)
+```
+以及**主动抛出异常**:
+```python
+def check_age(age):
+    if age < 0:
+        raise ValueError("年龄不能为负数") # 主动抛出
+    return age
+```
+甚至可以**自定义异常类**:
+```python
+class MyError(Exception):
+    pass
+raise MyError("这是我自定义的错误")
+```
+以及基础的**断言**:
+```python
+assert age > 0, "年龄必须大于0"
+```
+
+
+
+
+### 异常的传递性
+
+当函数或是方法出现异常,如果**没有在这个函数内部捕获异常**,那么这个异常就会**被向上传递给调用他的函数**
+
+如果一直传递到主程序,依然没有被捕获,程序崩溃并打印`Traceback`
+```python
+def func1():
+    print("func1")
+    num = 1 / 0 
+    print("--- func1 结束执行 ---")
+
+def func2():
+    print("func2")
+    func1()
+    print("func2")
+
+# 在主程序中统一捕获
+try:
+    func2()
+except Exception as e:
+    print(f"主程序捕获到了异常: {e}")
+
+print("程序继续运行...")
+```
