@@ -47,6 +47,11 @@ configuration:
     enableSiteMap: true
     enableRSS: true
 plugins:
+  - source: "./local-plugins/trefoil-background"
+    enabled: true
+    layout:
+      position: footer
+      priority: 1
   - source: "@quartz-community/created-modified-date"
     enabled: true
     options:

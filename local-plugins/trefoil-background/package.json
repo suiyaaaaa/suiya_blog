@@ -1,0 +1,28 @@
+{
+  "name": "trefoil-background",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Home-page-only grayscale trefoil particle background for Quartz.",
+  "exports": {
+    ".": "./dist/index.js",
+    "./components": "./dist/components/index.js",
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "quartz": {
+    "name": "trefoil-background",
+    "displayName": "Trefoil Background",
+    "category": "component",
+    "version": "0.1.0",
+    "quartzVersion": ">=5.0.0",
+    "defaultEnabled": true,
+    "defaultOptions": {},
+    "components": {
+      "TrefoilBackground": {
+        "displayName": "Trefoil Background",
+        "defaultPosition": "beforeBody",
+        "defaultPriority": 1
+      }
+    }
+  }
+}

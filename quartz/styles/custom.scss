@@ -119,3 +119,185 @@
     display: none;
   }
 }
+
+// ===== 全站：黑白灰三叶扭结粒子背景 =====
+// 画布位于主题背景之上、页面内容之下；首页、文章页、文件夹页、标签页都会渲染。
+html:has(.trefoil-bg-anchor) {
+  background-color: var(--light);
+}
+
+html:has(.trefoil-bg-anchor) body {
+  background-color: transparent;
+}
+
+html:has(.trefoil-bg-anchor) .page {
+  position: relative;
+  z-index: 1;
+}
+
+.trefoil-bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+html[saved-theme="light"] .trefoil-bg-canvas {
+  opacity: 0.55;
+}
+
+html[saved-theme="dark"] .trefoil-bg-canvas {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trefoil-bg-canvas {
+    transition: none;
+  }
+}
+
+
+// 页面右下角：圆形背景开关
+.trefoil-toggle {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--lightgray);
+  border-radius: 50%;
+  background: var(--light);
+  background: color-mix(in srgb, var(--light) 84%, transparent);
+  color: var(--darkgray);
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.14);
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+// 实心 = 开启，空心 = 关闭
+.trefoil-toggle::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  box-sizing: border-box;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: currentColor;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.trefoil-toggle[aria-pressed="false"]::before {
+  background: transparent;
+  opacity: 0.65;
+  transform: scale(0.82);
+}
+
+.trefoil-toggle:hover,
+.trefoil-toggle:focus-visible {
+  color: var(--dark);
+  border-color: var(--gray);
+  outline: none;
+}
+
+.trefoil-toggle:hover::before {
+  transform: scale(1.08);
+}
+
+.trefoil-toggle[aria-pressed="false"]:hover::before {
+  transform: scale(0.9);
+}
+
+@media (max-width: 760px) {
+  .trefoil-toggle {
+    right: 10px;
+    bottom: 10px;
+    width: 38px;
+    height: 38px;
+  }
+
+  .trefoil-toggle::before {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+
+// ===== 代码块 / 公式块 / 表格 / 引用：轻微磨砂 =====
+// 只加一层很淡的底色和轻微模糊，不做明显的玻璃/阴影效果。
+html:has(.trefoil-bg-anchor) .markdown-preview-view :is(
+  .el-pre > figure,
+  .el-pre > pre,
+  .math.math-block,
+  .el-table > .table-container
+) {
+  position: relative;
+  background: var(--light);
+  background: color-mix(in srgb, var(--light) 86%, transparent);
+  border: 1px solid var(--lightgray);
+  border-color: color-mix(in srgb, var(--lightgray) 55%, transparent);
+  border-radius: 8px;
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+
+html:has(.trefoil-bg-anchor) .markdown-preview-view :is(
+  .el-pre > figure,
+  .el-pre > pre
+) {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+}
+
+html:has(.trefoil-bg-anchor) .markdown-preview-view .el-pre > figure > pre {
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html:has(.trefoil-bg-anchor) .markdown-preview-view .el-pre > figure > pre > code {
+  padding: 0;
+  background: transparent;
+}
+
+html:has(.trefoil-bg-anchor) .markdown-preview-view .math.math-block {
+  margin: 1rem 0;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+}
+
+html:has(.trefoil-bg-anchor) .markdown-preview-view .el-table > .table-container {
+  margin: 1rem 0;
+  padding: 0.35rem;
+  overflow-x: auto;
+}
+
+html:has(.trefoil-bg-anchor) .markdown-preview-view .el-blockquote > blockquote {
+  margin: 1rem 0;
+  padding: 0.85rem 1rem;
+  border-left: 3px solid var(--secondary);
+  border-radius: 0 8px 8px 0;
+  background: var(--light);
+  background: color-mix(in srgb, var(--light) 86%, transparent);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
