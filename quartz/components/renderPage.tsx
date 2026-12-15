@@ -478,6 +478,70 @@ export function renderPage(
             ]}
           </Body>
         </div>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+(function () {
+  // 只在有精确指针（鼠标 / 触控板）的设备上启用
+  if (!window.matchMedia("(pointer: fine)").matches) return;
+  // 尊重系统"减少动态效果"设置
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  // 防止重复执行时重复创建
+  if (document.getElementById("quartz-cursor")) return;
+
+  var dot = document.createElement("div");
+  dot.id = "quartz-cursor";
+  dot.setAttribute("aria-hidden", "true");
+  document.body.appendChild(dot);
+  document.documentElement.dataset.cursor = "on";
+
+  var x = -100, y = -100, tx = -100, ty = -100;
+  var running = false, hovering = false;
+
+  function frame() {
+    running = false;
+    if (x === tx && y === ty) return; // 坐标没变就停，不常驻 CPU
+    x = tx; y = ty;
+    dot.style.transform =
+      "translate3d(" + x + "px, " + y + "px, 0) translate(-50%, -50%)";
+    running = requestAnimationFrame(frame);
+  }
+
+  function updateHover(target) {
+    var h = !!(target && target.closest &&
+      target.closest("a, button, .group, label"));
+    if (h !== hovering) {
+      hovering = h;
+      dot.classList.toggle("is-hovering", h);
+    }
+  }
+
+  function move(e) {
+    tx = e.clientX;
+    ty = e.clientY;
+    if (!running) running = requestAnimationFrame(frame);
+    if (!dot.classList.contains("is-visible")) dot.classList.add("is-visible");
+    updateHover(e.target);
+  }
+
+  function hide() { dot.classList.remove("is-visible"); }
+
+  window.addEventListener("mousemove", move, { passive: true });
+  window.addEventListener("mouseleave", hide);
+  window.addEventListener("blur", hide);
+
+  // Quartz 的 SPA 路由会用 micromorph 替换整个 <body>，
+  // 把运行时创建的圆点从 DOM 里删掉（监听器还在，但元素没了）。
+  // 每次导航/重新渲染后把它挂回去。
+  function ensureInDom() {
+    if (!dot.isConnected) document.body.appendChild(dot);
+  }
+  document.addEventListener("nav", ensureInDom);
+  document.addEventListener("render", ensureInDom);
+})();
+            `,
+          }}
+        />
       </body>
       {pageResources.js
         .filter((resource) => resource.loadTime === "afterDOMReady")

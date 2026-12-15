@@ -301,3 +301,48 @@ html:has(.trefoil-bg-anchor) .markdown-preview-view .el-blockquote > blockquote 
   -webkit-backdrop-filter: blur(5px);
   backdrop-filter: blur(5px);
 }
+
+// ===== 自定义光标 =====
+// 只有 JS 给 <html> 加了 data-cursor="on" 时才会隐藏系统光标，
+// 这样脚本加载失败时用户不会"看不见鼠标"。
+html[data-cursor="on"],
+html[data-cursor="on"] * {
+  cursor: none !important;
+}
+
+#quartz-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  // 反色原理：光标本身是白色，用 difference 混合模式与下方颜色做差。
+  // 在浅色背景上（白 - 白）看起来是黑色，压在文字/彩色区域上时重叠部分变成白色/反色。
+  background: #fff;
+  mix-blend-mode: difference;
+  pointer-events: none; // 不挡点击
+  z-index: 9999;
+  opacity: 0;
+  transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
+  transition: opacity 0.15s ease, width 0.15s ease, height 0.15s ease;
+  will-change: transform;
+}
+
+#quartz-cursor.is-visible {
+  opacity: 1;
+}
+
+#quartz-cursor.is-hovering {
+  width: 30px;
+  height: 30px;
+  background: transparent;
+  border: 1.5px solid #fff;
+  opacity: 0.9;
+}
+
+@media (pointer: coarse) {
+  #quartz-cursor {
+    display: none;
+  }
+}
