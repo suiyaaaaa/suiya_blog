@@ -106,8 +106,16 @@
   text-overflow: ellipsis;
 }
 
-// 只在主「探索」里隐藏「关于」文件夹
-.explorer:not([data-root-folder])
-  .nav-folder:has(> .folder-container[data-folderpath="关于/index"]) {
-  display: none;
+// // 只在主「探索」里隐藏「关于」文件夹
+// .explorer:not([data-root-folder])
+//   .nav-folder:has(> .folder-container[data-folderpath="关于/index"]) {
+//   display: none;
+// }
+
+// 宽屏时，主「探索」里隐藏「关于」文件夹，避免和顶部的「关于」分组重复
+@media (min-width: 801px) {
+  .explorer:not([data-root-folder])
+    .nav-folder:has(> .folder-container[data-folderpath="关于/index"]) {
+    display: none;
+  }
 }
