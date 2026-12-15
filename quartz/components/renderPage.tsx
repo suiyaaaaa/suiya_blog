@@ -517,6 +517,13 @@ export function renderPage(
   }
 
   function move(e) {
+    // 鼠标进入 iframe（比如 giscus 评论区）时，事件属于 iframe 内部文档，
+    // 父页面收不到 mousemove，也无法用 CSS 控制 iframe 内的光标。
+    // 这里主动隐藏自定义圆点，让评论区使用系统光标，避免圆点冻在边上。
+    if (e.target && e.target.closest && e.target.closest("iframe")) {
+      hide();
+      return;
+    }
     tx = e.clientX;
     ty = e.clientY;
     if (!running) running = requestAnimationFrame(frame);
@@ -529,6 +536,10 @@ export function renderPage(
   window.addEventListener("mousemove", move, { passive: true });
   window.addEventListener("mouseleave", hide);
   window.addEventListener("blur", hide);
+  document.addEventListener("mouseout", function (e) {
+    // relatedTarget 为 null：鼠标离开了本文档（进入 iframe 或浏览器界面）
+    if (!e.relatedTarget) hide();
+  }, true);
 
   // Quartz 的 SPA 路由会用 micromorph 替换整个 <body>，
   // 把运行时创建的圆点从 DOM 里删掉（监听器还在，但元素没了）。
