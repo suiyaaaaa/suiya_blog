@@ -516,5 +516,67 @@ netsh interface portproxy add v4tov4 listenport=1234 listenaddress=0.0.0.0 conne
 - `listenport=1234 `windows在本机监听1234端口
 - `listenaddress=0.0.0.0`监听所有网卡
 - `connectport=1234 connectaddress=172.27.xxx.xxx`转发的目标地址，也就是wsl2的IP地址
+# ssh
+
+
+
+
+# Nginx
+
+`nginx`是一个高性能的**http网页服务器和反向代理服务器**
+
+- 作为网页服务器:直接为浏览器提供静态文件
+- 作为反向代理,在后端应用服务器前面接收所有外部请求,转发给后端服务器处理
+- 作为负载均衡器
+
+## **基础指令**:
+```bash
+#启动
+sudo systemctl start nginx
+
+#停止
+sudo systemctl stop nginx
+
+#重启(先停后启)(配置大改后使用)
+sudo systemctl restart nginx
+
+#重载配置(不中断现有连接)(改配置后首选)
+sudo systemctl reload nginx
+
+#查看运行状态和最近日志
+sudo systemctl status nginx
+
+#设置开机自启
+sudo systemctl enable nginx
+
+#取消开机自启
+sudo systemctl disable nginx
+```
+
+## 查看日志
+
+```bash
+#实时查看访问日志
+sudo tail -f /var/log/nginx/access.log
+
+#实时查看错误日志
+sudo tail -f /var/log/nginx/error.log
+
+#查看最近50条日志
+sudo tail -50 /var/log/nginx/error.log
+```
+
+
+## 端口与进程排查
+
+```bash
+#查看80端口是谁在监听
+sudo ss -lntp | grep :80
+sudo lsof -i:80
+
+#看nginx进程
+ps aux | grep nginx
+```
+
 
 
