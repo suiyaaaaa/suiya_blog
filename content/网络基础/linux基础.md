@@ -518,6 +518,9 @@ netsh interface portproxy add v4tov4 listenport=1234 listenaddress=0.0.0.0 conne
 - `connectport=1234 connectaddress=172.27.xxx.xxx`转发的目标地址，也就是wsl2的IP地址
 # ssh
 
+## 将公钥追加到服务器
+
+将公钥写入服务器的`~/.ssh/authorized_keys`文件中
 
 
 
@@ -579,4 +582,63 @@ ps aux | grep nginx
 ```
 
 
+
+
+
+
+
+
+# code-server
+
+配置
+```bash
+cat > ~/.config/code-server/config.yaml <<'EOF'
+bind-addr: 0.0.0.0:8080      # 仅 SSH 隧道就写 127.0.0.1:8080
+auth: password
+password: 你的强密码
+cert: false
+EOF
+systemctl restart code-server@root
+```
+
+查看密码:
+```bash
+cat ~/.config/code-server/config.yaml
+```
+
+# scp
+
+
+
+
+
+
+
+# tmux
+
+
+# ps
+
+即**process status**进程状态，可以查看当前系统中运行的进程
+
+```bash
+ps -fp 71521 #查询PID为71521的进程是什么
+```
+
+```bash
+ps -ef #显示所有进程的完整信息
+ps aux #显示所有进程，包括cpu和内存占用
+```
+
+其中使用命令`ps -ef`后出现的数据的含义:
+- `UID` 运行用户
+- `PID` 进程号
+- `PPID` 父进程号
+- `C` CPU占用
+- `STIME` 启动时间
+- `TTY` 终端
+- `TIME` 累计CPU时间
+- `CMD` 启动命令
+
+其中使用`kill`可以结束进程
 
